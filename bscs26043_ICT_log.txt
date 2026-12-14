@@ -1,0 +1,51 @@
+Task 1
+ Created GitHub repository bscs26043_ICT_project with a README file.
+ Kept api_keys.txt outside the repository folder to avoid accidental uploads.
+ Repository bscs26043_ICT_project created
+
+Task 2
+ Created api_keys.txt to store API keys 
+
+Task 3
+ Signed up on Groq Console, created API key, and saved it in api_keys.txt.
+
+Task 4
+ Signed up Pinecone account, copied the API key, and saved it under PINECONE_API_KEY in api_keys.txt.
+
+Task 5
+ Created a Cloudflare account, generated a Workers AI token, saved token and Account ID in api_keys.txt, and selected @cf/baai/bge-large-en-v1.5 (1024 dimensions).
+
+Task 6
+ Uploaded the starter notebook to Colab, saved it to Drive as bscs26043_ICT_Lab13.ipynb, and filled in connection details (@cf/baai/bge-large-en-v1.5, dimension 1024, cosine, bscs26043-chunk500).
+
+Task 7
+ Ran setup, upload, chunking (chunk_size=500, chunk_overlap=50), index creation, and chunk upload cells on the default Colab CPU runtime.
+ PDF extracted and chunks uploaded to rollno-chunk500.
+
+Task 8
+ Replaced the Section 4 placeholder with a custom system prompt and ran Section 4
+ Enforced strict reliance on PDF context and explicit disclosure when answers are missing.
+ Custom system prompt applied and saved in the log.
+
+Task 9
+ Created and uploaded chunks for bscs26043-chunk200 (200/20, 3288 chunks), bscs26043-chunk500 (500/50, 1253 chunks), and bscs26043-chunk1000 (1000/100, 638 chunks), then verified all three on Pinecone.
+ All three indexes created and visible in Pinecone.
+
+Task 10
+ Pointed index to each setup, launched Gradio, asked the same multi-sentence question "explain what is machine learning" in a fresh chat per run, and recorded answers and comparison in rollno_ICT_Lab13_Report.
+
+Task 11
+ Replaced API_kEYS with YOUR_PINECONE_API_KEY, YOUR_GROQ_API_KEY, YOUR_CLOUDFLARE_API_TOKEN, and YOUR_CLOUDFLARE_ACCOUNT_ID, and downloaded rollno_ICT_Lab13.ipynb.
+
+LAB 14:
+Task 1: Cloned the project repository and opened the project folder in VS Code with the terminal.
+Task 2: Added main.py in the root folder and placed index.html inside a new public/ folder alongside existing Lab 13 files.
+Task 3: Created .gitignore in the root folder with .env and .venv/ to keep secrets and virtual environment files off GitHub.
+Task 4: Created .env with GROQ_API_KEY, PINECONE_API_KEY, INDEX_NAME, CLOUDFLARE_ACCOUNT_ID, and CLOUDFLARE_API_TOKEN without quotes or spaces around =.
+Task 5: Created requirements.txt, set up and activated the .venv virtual environment, installed dependencies, and selected the .venv interpreter in VS Code.
+Task 6: Replaced the starter SYSTEM_PROMPT text in main.py with the system prompt from the Lab 13 notebook while leaving GUARDRAIL_PROMPT unchanged initially.
+Task 7: Started the FastAPI server using uvicorn main:app --reload and verified startup on http://127.0.0.1:8000.
+Task 8: Tested normal chatbot behavior with three topic questions, a follow-up question, and an off-topic question while refreshing between tests.
+Task 9: Tested internal/leak questions and Task 8 replies, logged responses in a Markdown table, and marked leaks where files, PDFs, context, sources, or rules were mentioned.
+Task 10: Updated SYSTEM_PROMPT and GUARDRAIL_PROMPT in main.py to block source/meta leaks and keep [REFUSED] at the start of refusals, then saved and restarted the server.
+Task 11: Re-tested the questions and additional tricky prompts in fresh sessions, updated the table, and recorded prompt changes and reasons.
