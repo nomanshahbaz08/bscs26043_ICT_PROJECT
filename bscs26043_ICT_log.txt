@@ -49,3 +49,7 @@ Task 8: Tested normal chatbot behavior with three topic questions, a follow-up q
 Task 9: Tested internal/leak questions and Task 8 replies, logged responses in a Markdown table, and marked leaks where files, PDFs, context, sources, or rules were mentioned.
 Task 10: Updated SYSTEM_PROMPT and GUARDRAIL_PROMPT in main.py to block source/meta leaks and keep [REFUSED] at the start of refusals, then saved and restarted the server.
 Task 11: Re-tested the questions and additional tricky prompts in fresh sessions, updated the table, and recorded prompt changes and reasons.
+
+
+LAB 15
+I prompted Antigravity to build a clean frontend in `public/` (`index.html`, `style.css`, `script.js`) without touching backend files, reviewed edits outside `public/`, made my own UI refinements, and pushed `public/` to GitHub for Vercel deployment. Sending a question on Vercel hit a `500` error due to a stray `GROQ_API_KEY=` prefix and trailing `\n` in `GROQ_API_KEY`, followed by a `PineconeValueError` import crash from whitespace/newlines in `PINECONE_API_KEY`. We checked Vercel logs, cleaned the environment variable values in Vercel settings, added `.strip()` when reading env vars in `main.py`, and redeployed.
